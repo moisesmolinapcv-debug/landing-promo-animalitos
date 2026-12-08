@@ -169,8 +169,8 @@ export default function PromosShowcase({
           {filteredPromos.length === 1 ? 'promoción' : 'promociones'} en {activeFilterLabel}.
         </p>
 
-        {/* Promos Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Promos Grid — 2 columns on desktop so 5:2 official banners display large, balanced and uncropped */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {filteredPromos.map((promo) => {
             const promoHref = appendUtmsToUrl(promo.url, utms);
             const hasImageError = Boolean(failedImages[promo.id]);
@@ -180,8 +180,8 @@ export default function PromosShowcase({
                 key={promo.id}
                 className="promos-card group flex flex-col overflow-hidden rounded-[20px] border border-[var(--border-subtle,rgba(246,196,83,0.2))] bg-[var(--bg-elevated,#0e3526)]"
               >
-                {/* 16:9 Official Promo Image */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-surface,#08241a)]">
+                {/* Exact 5:2 (1000x400) Official Promo Banner — 0% horizontal crop on PC & Mobile */}
+                <div className="relative aspect-[5/2] w-full overflow-hidden border-b border-[var(--border-subtle,rgba(246,196,83,0.16))] bg-[var(--bg-surface,#08241a)]">
                   {hasImageError ? (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_50%_30%,#144935_0%,#08241a_70%,#06140e_100%)] p-6 text-center">
                       <Sparkles
@@ -196,46 +196,39 @@ export default function PromosShowcase({
                     <img
                       src={promo.imageUrl}
                       alt={promo.title}
-                      width={640}
-                      height={360}
+                      width={1000}
+                      height={400}
                       loading="lazy"
                       decoding="async"
                       onError={() => handleImageError(promo.id)}
-                      className="promos-card-img h-full w-full object-cover"
+                      className="promos-card-img h-full w-full object-cover object-center"
                     />
                   )}
+                </div>
 
-                  {/* Subtle bottom gradient for badge legibility */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0e3526] via-[#0e3526]/40 to-transparent"
-                  />
-
-                  {/* Promo Badge */}
-                  <div className="absolute left-3 top-3 z-10">
+                {/* Card Content */}
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide shadow-sm [font-variant-numeric:tabular-nums] ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide [font-variant-numeric:tabular-nums] ${
                         promo.featured
                           ? 'bg-[var(--accent-gold-hi,#ffd83d)] text-[#06140e]'
-                          : 'border border-[var(--accent-gold,#f6c453)]/45 bg-[#06140e]/90 text-[var(--accent-gold-hi,#ffd83d)]'
+                          : 'border border-[var(--accent-gold,#f6c453)]/45 bg-[#06140e]/85 text-[var(--accent-gold-hi,#ffd83d)]'
                       }`}
                     >
                       <Tag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{promo.badge}</span>
                     </span>
-                  </div>
-                </div>
 
-                {/* Card Content */}
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[var(--accent-gold,#f6c453)]">
-                    <span>{CATEGORY_LABELS[promo.category]}</span>
-                    {promo.featured && (
-                      <span className="inline-flex items-center gap-1 text-[var(--accent-gold-hi,#ffd83d)]">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>Destacada</span>
-                      </span>
-                    )}
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[var(--accent-gold,#f6c453)]">
+                      <span>{CATEGORY_LABELS[promo.category]}</span>
+                      {promo.featured && (
+                        <span className="inline-flex items-center gap-1 text-[var(--accent-gold-hi,#ffd83d)]">
+                          <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>Destacada</span>
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <h3 className="text-xl font-extrabold leading-snug tracking-[-0.01em] text-[var(--text-primary,#f8fafc)]">
