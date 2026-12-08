@@ -1,0 +1,243 @@
+---
+import { BONUS_TERMS, type TermItem } from '../data/terms';
+import { PROMOS_URL } from '../config/site';
+
+interface Props {
+  terms?: ReadonlyArray<TermItem>;
+  promosUrl?: string;
+}
+
+const { terms = BONUS_TERMS, promosUrl = PROMOS_URL } = Astro.props;
+---
+
+<section
+  id="terminos"
+  aria-labelledby="terminos-heading"
+  class="terms-section relative overflow-x-clip py-16 sm:py-20 lg:py-24"
+>
+  <div class="mx-auto w-full max-w-[75rem] px-4 sm:px-6 lg:px-8">
+    {/* Header */}
+    <div class="mb-10 max-w-3xl">
+      <div
+        class="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle,rgba(246,196,83,0.22))] bg-[var(--bg-elevated,#0e3526)] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--accent-gold-hi,#ffd83d)]"
+      >
+        <svg
+          class="h-4 w-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <span>Reglas Claras · Juego Transparente</span>
+      </div>
+
+      <h2
+        id="terminos-heading"
+        class="text-3xl font-black italic uppercase leading-[1.05] tracking-[-0.02em] text-[var(--text-primary,#f8fafc)] [text-wrap:balance] sm:text-4xl lg:text-[2.75rem]"
+      >
+        TÉRMINOS Y CONDICIONES DEL BONO
+      </h2>
+
+      <p class="mt-3 max-w-[65ch] text-base leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-lg">
+        Revisa los puntos clave sobre cómo funciona tu saldo promocional en los 30 sorteos de
+        Animalitos de Parley.
+      </p>
+    </div>
+
+    {/* Accessible Native <details>/<summary> Accordion */}
+    <div class="space-y-3">
+      {
+        terms.map((term, index) => {
+          const isOdd = index % 2 === 0;
+          return (
+            <details
+              id={`termino-${term.id}`}
+              open={index === 0}
+              class="terms-item group rounded-[18px] border border-[var(--border-subtle,rgba(246,196,83,0.2))] bg-[var(--bg-elevated,#0e3526)]"
+            >
+              <summary class="terms-summary flex min-h-[60px] cursor-pointer items-center justify-between gap-4 px-4 py-4 sm:px-6">
+                <span class="flex min-w-0 items-center gap-3.5 sm:gap-4">
+                  <span
+                    class:list={[
+                      'terms-badge inline-flex h-9 min-w-[2.5rem] shrink-0 items-center justify-center rounded-xl px-2.5 text-sm font-black [font-variant-numeric:tabular-nums]',
+                      isOdd ? 'terms-badge--red' : 'terms-badge--green',
+                    ]}
+                  >
+                    {term.number}
+                  </span>
+                  <span class="text-base font-extrabold leading-snug text-[var(--text-primary,#f8fafc)] sm:text-lg">
+                    {term.title}
+                  </span>
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  class="terms-chevron-wrap flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle,rgba(246,196,83,0.25))] bg-[var(--bg-surface,#08241a)] text-[var(--accent-gold-hi,#ffd83d)]"
+                >
+                  <svg
+                    class="terms-chevron h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </span>
+              </summary>
+
+              <div class="terms-content border-t border-[var(--border-subtle,rgba(246,196,83,0.14))] px-4 pb-5 pt-4 sm:px-6 sm:pl-[4.75rem]">
+                <p class="max-w-[65ch] text-base leading-[1.625] text-[var(--text-muted,#b8d1c5)]">
+                  {term.body}
+                </p>
+              </div>
+            </details>
+          );
+        })
+      }
+    </div>
+
+    {/* Reference link to full terms */}
+    <div
+      class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--border-subtle,rgba(246,196,83,0.18))] bg-[var(--bg-surface,#08241a)] px-5 py-4 sm:flex-row sm:items-center sm:px-6"
+    >
+      <p class="max-w-[65ch] text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-base">
+        <strong class="font-extrabold text-[var(--text-primary,#f8fafc)]">+18 · Juego Responsable.</strong>
+        {' '}Consulta el detalle completo de cada campaña vigente en el portal oficial de promociones.
+      </p>
+      <a
+        href={promosUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-utm="true"
+        class="terms-link inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle,rgba(246,196,83,0.32))] bg-[var(--bg-elevated,#0e3526)] px-4 py-2 text-sm font-bold text-[var(--accent-gold-hi,#ffd83d)]"
+      >
+        <span>Ver en promo.parley.la</span>
+        <svg
+          class="h-4 w-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 7h10v10"></path>
+          <path d="M7 17 17 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .terms-section {
+    scroll-margin-block-start: 6rem;
+    background-color: var(--bg-canvas, #06140e);
+  }
+
+  .terms-item {
+    transition: border-color 160ms ease;
+  }
+
+  .terms-item[open] {
+    border-color: rgba(246, 196, 83, 0.45);
+  }
+
+  .terms-summary {
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    border-radius: 17px;
+    transition: background-color 150ms ease;
+  }
+
+  .terms-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .terms-summary:focus-visible {
+    outline: 2px solid var(--focus-ring, #ffd83d);
+    outline-offset: 2px;
+  }
+
+  /* Christmas theme alternating red & green badges */
+  .terms-badge--red {
+    background-color: var(--accent-crimson, #d6192b);
+    color: #ffffff;
+    border: 1px solid rgba(255, 216, 61, 0.35);
+  }
+
+  .terms-badge--green {
+    background-color: #145339;
+    color: var(--accent-gold-hi, #ffd83d);
+    border: 1px solid rgba(246, 196, 83, 0.42);
+  }
+
+  /* Evergreen theme refined uniform gold/emerald badges */
+  :global([data-theme='evergreen']) .terms-badge--red,
+  :global([data-theme='evergreen']) .terms-badge--green {
+    background-color: var(--bg-surface, #08241a);
+    color: var(--accent-gold-hi, #ffd83d);
+    border: 1px solid rgba(246, 196, 83, 0.35);
+  }
+
+  .terms-chevron {
+    transition: transform 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  .terms-item[open] .terms-chevron {
+    transform: rotate(180deg);
+  }
+
+  .terms-link {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .terms-link:focus-visible {
+    outline: 2px solid var(--focus-ring, #ffd83d);
+    outline-offset: 2px;
+  }
+
+  .terms-link:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .terms-summary:hover {
+      background-color: rgba(246, 196, 83, 0.05);
+    }
+
+    .terms-link:hover {
+      border-color: var(--accent-gold-hi, #ffd83d);
+      background-color: #134431;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .terms-item,
+    .terms-summary,
+    .terms-chevron,
+    .terms-link {
+      transition: none;
+    }
+
+    .terms-link:active {
+      transform: none;
+    }
+  }
+</style>

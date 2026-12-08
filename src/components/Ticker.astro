@@ -1,0 +1,67 @@
+---
+export interface Props {
+  items?: string[];
+}
+
+const defaultItems = [
+  'BONO ACTIVO EN 30 SORTEOS DE ANIMALITOS',
+  'LOTTO ACTIVO · LA GRANJITA · GUÁCHARO ACTIVO · SELVA PLUS',
+  '100% VÁLIDO CON TU SALDO PROMOCIONAL',
+  'ALERTAS EN VIVO DE CADA ANIMALITO ANUNCIADO',
+  '9 PROMOCIONES ESTELARES ACTIVAS EN PARLEY',
+];
+
+const { items = defaultItems } = Astro.props;
+---
+
+<div
+  aria-label="Destacados de la promoción"
+  class="relative overflow-x-clip py-4 sm:py-5"
+>
+  <div
+    class="ticker-shell -mx-4 -rotate-1 border-y-2 border-[var(--accent-gold)] bg-gradient-to-r from-[var(--accent-crimson-deep)] via-[var(--accent-crimson)] to-[var(--accent-crimson-deep)] py-2.5 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.85)]"
+  >
+    <div class="ticker-track">
+      <!-- First copy (accessible to screen readers) -->
+      <div class="flex shrink-0 items-center">
+        {
+          items.map((text) => (
+            <span class="inline-flex shrink-0 items-center gap-4 px-4 text-xs font-extrabold tracking-[0.09em] text-[var(--text-on-crimson)] uppercase sm:text-sm">
+              <span>{text}</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="currentColor"
+                aria-hidden="true"
+                class="shrink-0 text-[var(--accent-gold-hi)]"
+              >
+                <path d="M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3L6 0Z" />
+              </svg>
+            </span>
+          ))
+        }
+      </div>
+
+      <!-- Second copy for seamless infinite loop -->
+      <div class="flex shrink-0 items-center" aria-hidden="true">
+        {
+          items.map((text) => (
+            <span class="inline-flex shrink-0 items-center gap-4 px-4 text-xs font-extrabold tracking-[0.09em] text-[var(--text-on-crimson)] uppercase sm:text-sm">
+              <span>{text}</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="currentColor"
+                class="shrink-0 text-[var(--accent-gold-hi)]"
+              >
+                <path d="M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3L6 0Z" />
+              </svg>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,174 @@
+---
+import { PARLEY_HOME_URL, PROMOS_URL, REGISTER_URL, TAQUILLA_URL } from '../config/site';
+
+const currentYear = new Date().getFullYear();
+
+const sectionLinks = [
+  { label: 'Catálogo de Sorteos', href: '#sorteos' },
+  { label: 'Taquilla y Alertas', href: '#taquilla' },
+  { label: 'Promociones Estelares', href: '#promociones' },
+  { label: 'Cómo Jugar con Bono', href: '#como-jugar' },
+  { label: 'Términos y Condiciones', href: '#terminos' },
+] as const;
+
+const externalLinks = [
+  { label: 'Taquilla de Animalitos', href: TAQUILLA_URL },
+  { label: 'Promociones en promo.parley.la', href: PROMOS_URL },
+  { label: 'Ingresar / Registrarse', href: REGISTER_URL },
+  { label: 'Sitio Oficial Parley', href: PARLEY_HOME_URL },
+] as const;
+---
+
+<footer class="mt-auto border-t border-[var(--border-subtle)] bg-[var(--bg-footer)]">
+  <div class="site-container py-12 sm:py-14">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <!-- Brand Identity -->
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3">
+          <img
+            src="/assets/brand/parley-logo.png"
+            alt="Parley"
+            width="800"
+            height="340"
+            decoding="async"
+            class="h-9 w-auto"
+          />
+          <img
+            src="/assets/brand/parley-iso.png"
+            alt=""
+            aria-hidden="true"
+            width="512"
+            height="512"
+            decoding="async"
+            class="h-9 w-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+          />
+        </div>
+
+        <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+          Tu taquilla oficial para jugar y ganar con tu saldo de bonos en los 30 sorteos de
+          Animalitos activos en Parley, con resultados al instante y notificaciones en vivo.
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <a
+            href={TAQUILLA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-utm="true"
+            class="btn-gold !min-h-[44px] !px-4 !py-2 text-sm"
+          >
+            <span>Ir a la Taquilla</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="shrink-0"
+            >
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <a
+            href={PROMOS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-utm="true"
+            class="btn-ghost !min-h-[44px] !px-4 !py-2 text-sm"
+          >
+            <span>promo.parley.la</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Page Anchors -->
+      <div class="md:col-span-3">
+        <h2 class="text-xs font-extrabold tracking-[0.12em] text-[var(--accent-gold)] uppercase">
+          En Esta Página
+        </h2>
+        <ul class="mt-3 space-y-1">
+          {
+            sectionLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-[40px] items-center text-sm font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--accent-gold-hi)]"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Direct Parley Links -->
+      <div class="md:col-span-4">
+        <h2 class="text-xs font-extrabold tracking-[0.12em] text-[var(--accent-gold)] uppercase">
+          Accesos Oficiales Parley
+        </h2>
+        <ul class="mt-3 space-y-1">
+          {
+            externalLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-utm="true"
+                  class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--accent-gold-hi)]"
+                >
+                  <span>{link.label}</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="shrink-0 opacity-75"
+                  >
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Regulatory & Responsible Gaming Bar -->
+    <div
+      class="mt-10 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-6 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex items-start gap-3 sm:items-center">
+        <span
+          aria-label="Solo mayores de 18 años"
+          class="tabular-nums inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[var(--accent-crimson-hi)] bg-[var(--accent-crimson-deep)]/50 text-sm font-black text-[var(--text-primary)]"
+        >
+          +18
+        </span>
+        <p class="max-w-[65ch] text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
+          <strong class="font-bold text-[var(--text-primary)]">Juego Responsable:</strong>
+          Solo para mayores de 18 años. Juega con moderación. El uso del saldo promocional en
+          sorteos de Animalitos está sujeto a los términos y condiciones vigentes de Parley.
+        </p>
+      </div>
+
+      <p class="shrink-0 text-xs font-medium text-[var(--text-muted)]">
+        © {currentYear} Parley. Todos los derechos reservados.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,128 @@
+---
+import { TAQUILLA_URL } from '../config/site';
+
+const navLinks = [
+  { label: 'Sorteos', href: '#sorteos' },
+  { label: 'Taquilla', href: '#taquilla' },
+  { label: 'Promociones', href: '#promociones' },
+  { label: 'Cómo Jugar', href: '#como-jugar' },
+  { label: 'T&C', href: '#terminos' },
+] as const;
+
+const bulbColors = [
+  'var(--light-red)',
+  'var(--light-gold)',
+  'var(--light-green)',
+  'var(--light-ice)',
+] as const;
+
+const bulbs = Array.from({ length: 24 }, (_, idx) => ({
+  id: idx,
+  color: bulbColors[idx % bulbColors.length],
+  delay: `${((idx * 0.27) % 2.4).toFixed(2)}s`,
+  desktopOnly: idx >= 14,
+}));
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-md"
+>
+  <div class="site-container flex min-h-[var(--header-height)] items-center justify-between gap-3 py-2">
+    <a
+      href="#inicio"
+      aria-label="Parley Animalitos - Ir al inicio"
+      class="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-lg py-1"
+    >
+      <img
+        src="/assets/brand/parley-logo.png"
+        alt="Parley"
+        width="800"
+        height="340"
+        loading="eager"
+        decoding="sync"
+        class="h-8 w-auto sm:h-9"
+      />
+      <span
+        class="hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-bold tracking-[0.08em] text-[var(--accent-gold)] uppercase sm:inline-flex"
+      >
+        Animalitos
+      </span>
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden items-center gap-1 md:flex lg:gap-2">
+      {
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--accent-gold-hi)]"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href={TAQUILLA_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-utm="true"
+      class="btn-gold !min-h-[44px] shrink-0 !px-4 !py-2 text-sm sm:!px-5"
+    >
+      <span>Jugar Ahora</span>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.25"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="shrink-0"
+      >
+        <path d="M7 17 17 7"></path>
+        <path d="M7 7h10v10"></path>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Festive hanging string lights garland (hidden cleanly in evergreen mode) -->
+  <div
+    aria-hidden="true"
+    class="christmas-only pointer-events-none absolute inset-x-0 top-full z-30 h-5 overflow-hidden select-none"
+  >
+    <svg
+      viewBox="0 0 1200 18"
+      preserveAspectRatio="none"
+      class="absolute inset-x-0 top-0 h-3 w-full text-[rgba(246,196,83,0.28)]"
+    >
+      <path
+        d="M0,1 Q75,14 150,2 T300,2 T450,2 T600,2 T750,2 T900,2 T1050,2 T1200,1"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      ></path>
+    </svg>
+
+    <div class="mx-auto flex max-w-[1440px] items-start justify-around px-2">
+      {
+        bulbs.map((bulb) => (
+          <span
+            class:list={[
+              'flex flex-col items-center',
+              bulb.desktopOnly ? 'hidden md:flex' : 'flex',
+            ]}
+          >
+            <span class="h-1.5 w-1 rounded-b-[1px] bg-[#1a3327]" />
+            <span
+              class="christmas-bulb h-2.5 w-2 rounded-full"
+              style={`background-color: ${bulb.color}; box-shadow: 0 0 8px ${bulb.color}; animation-delay: ${bulb.delay};`}
+            />
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</header>

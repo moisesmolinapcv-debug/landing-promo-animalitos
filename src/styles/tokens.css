@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Parley Navidad — Design Tokens (christmas | evergreen)
+   ========================================================================== */
+
+:root,
+[data-theme="christmas"] {
+  /* Surfaces — Parley Casino Felt */
+  --bg-canvas: #06140e;
+  --bg-surface: #08241a;
+  --bg-elevated: #0e3526;
+  --bg-elevated-hi: #154a35;
+  --bg-footer: #030c08;
+  --bg-header: rgba(6, 20, 14, 0.9);
+
+  /* Brand Accents — Crimson & Gold */
+  --accent-crimson: #d6192b;
+  --accent-crimson-hi: #e3172c;
+  --accent-crimson-deep: #8e0615;
+  --accent-gold: #f6c453;
+  --accent-gold-hi: #ffd83d;
+  --accent-gold-soft: #fff0b0;
+
+  /* Festive Lights (active only in christmas mode) */
+  --light-red: #ff3d4f;
+  --light-gold: #ffd83d;
+  --light-green: #3ee58a;
+  --light-ice: #55c8ff;
+
+  /* Typography Colors — WCAG 2.2 AA (>= 4.5:1) */
+  --text-primary: #f8fafc;
+  --text-muted: #b8d1c5;
+  --text-on-gold: #06140e;
+  --text-on-crimson: #ffffff;
+
+  /* Borders & Focus */
+  --border-subtle: rgba(246, 196, 83, 0.18);
+  --border-strong: rgba(246, 196, 83, 0.4);
+  --border-card: #25634a;
+  --focus-ring: #ffd83d;
+
+  /* Motion Curves & Durations */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-hover: 180ms;
+  --dur-enter: 260ms;
+
+  /* Layout & Geometry */
+  --container-max: 75rem;
+  --header-height: 4.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+}
+
+[data-theme="evergreen"] {
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(246, 196, 83, 0.32);
+}
+
+/* Hide seasonal Christmas elements cleanly without CLS in evergreen mode */
+[data-theme="evergreen"] .christmas-only {
+  display: none !important;
+}
+
+/* Suppress transition smearing during runtime theme switches */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}

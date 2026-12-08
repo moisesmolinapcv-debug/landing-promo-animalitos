@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { SITE_META, THEME_MODE, type ThemeMode } from '../config/site';
+import SnowCanvas from '../components/SnowCanvas';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  theme?: ThemeMode;
+  ogImage?: string;
+}
+
+const {
+  title = SITE_META.title,
+  description = SITE_META.description,
+  theme = THEME_MODE,
+  ogImage = '/assets/brand/banner-oficial-animalitos.jpg',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#06140e" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/brand/parley-iso.png" />
+
+    <!-- OpenGraph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={SITE_META.locale} />
+    <meta property="og:site_name" content={SITE_META.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Fonts: Barlow 400-800 + 900 Italic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="relative min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
+    <a href="#contenido-principal" class="skip-link">
+      Saltar al contenido principal
+    </a>
+
+    {theme === 'christmas' && <SnowCanvas client:idle />}
+
+    <div class="relative z-20 flex min-h-dvh flex-col">
+      <slot />
+    </div>
+
+    <script>
+      import { hydrateUtmLinks } from '../lib/utm';
+
+      const runUtmHydration = () => {
+        hydrateUtmLinks(document);
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runUtmHydration, { once: true });
+      } else {
+        runUtmHydration();
+      }
+    </script>
+  </body>
+</html>

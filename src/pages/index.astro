@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Hero from '@/components/Hero.astro';
+import Ticker from '@/components/Ticker.astro';
+import SorteosCatalog from '@/components/SorteosCatalog';
+import TaquillaSpotlight from '@/components/TaquillaSpotlight.astro';
+import PromosShowcase from '@/components/PromosShowcase';
+import HowToPlay from '@/components/HowToPlay.astro';
+import TermsAccordion from '@/components/TermsAccordion.astro';
+import FinalCtaBand from '@/components/FinalCtaBand.astro';
+import Footer from '@/components/Footer.astro';
+
+import { PROMOS_URL, SITE_META, TAQUILLA_URL, THEME_MODE } from '@/config/site';
+import { getSorteos } from '@/lib/animalitos-api';
+import { OFFICIAL_PROMOS } from '@/data/promos';
+import { BONUS_TERMS } from '@/data/terms';
+
+const sorteos = await getSorteos();
+---
+
+<BaseLayout title={SITE_META.title} description={SITE_META.description} theme={THEME_MODE}>
+  <Header />
+
+  <main id="contenido-principal" class="flex-1">
+    <Hero sorteosCount={sorteos.length} promosCount={OFFICIAL_PROMOS.length} />
+    <Ticker />
+    <SorteosCatalog client:visible sorteos={sorteos} taquillaUrl={TAQUILLA_URL} />
+    <TaquillaSpotlight taquillaUrl={TAQUILLA_URL} />
+    <PromosShowcase client:visible promos={OFFICIAL_PROMOS} promosUrl={PROMOS_URL} />
+    <HowToPlay taquillaUrl={TAQUILLA_URL} totalSorteos={sorteos.length} />
+    <TermsAccordion terms={BONUS_TERMS} promosUrl={PROMOS_URL} />
+    <FinalCtaBand taquillaUrl={TAQUILLA_URL} promosUrl={PROMOS_URL} />
+  </main>
+
+  <Footer />
+</BaseLayout>

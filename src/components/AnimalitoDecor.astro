@@ -1,0 +1,75 @@
+---
+export interface Props {
+  src: string;
+  alt: string;
+  variant?: 'medallion' | 'blend';
+  size?: 'sm' | 'md' | 'lg';
+  eager?: boolean;
+  decorative?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  variant = 'blend',
+  size = 'md',
+  eager = false,
+  decorative = false,
+  class: className = '',
+} = Astro.props;
+
+const sizeClasses: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'h-20 w-20 sm:h-24 sm:w-24',
+  md: 'h-28 w-28 sm:h-36 sm:w-36',
+  lg: 'h-36 w-36 sm:h-48 sm:w-48',
+};
+
+const resolvedAlt = decorative ? '' : alt;
+---
+
+{
+  variant === 'medallion' ? (
+    <div
+      class:list={[
+        'relative inline-flex shrink-0 items-center justify-center rounded-full p-[3px]',
+        'bg-gradient-to-br from-[var(--accent-gold-soft)] via-[var(--accent-gold)] to-[var(--accent-crimson)]',
+        'shadow-[0_14px_30px_-12px_rgba(0,0,0,0.78)]',
+        sizeClasses[size],
+        className,
+      ]}
+      aria-hidden={decorative ? 'true' : undefined}
+    >
+      <div class="relative h-full w-full overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <img
+          src={src}
+          alt={resolvedAlt}
+          width="768"
+          height="768"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
+          class="h-full w-full object-cover object-center"
+        />
+      </div>
+    </div>
+  ) : (
+    <div
+      class:list={[
+        'relative inline-flex shrink-0 items-center justify-center',
+        sizeClasses[size],
+        className,
+      ]}
+      aria-hidden={decorative ? 'true' : undefined}
+    >
+      <img
+        src={src}
+        alt={resolvedAlt}
+        width="768"
+        height="768"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding={eager ? 'sync' : 'async'}
+        class="animalito-blend-mask h-full w-full object-contain select-none"
+      />
+    </div>
+  )
+}

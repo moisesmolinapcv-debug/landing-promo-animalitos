@@ -1,0 +1,439 @@
+---
+import { TAQUILLA_URL } from '@/config/site';
+
+export interface Props {
+  taquillaUrl?: string;
+}
+
+const { taquillaUrl = TAQUILLA_URL } = Astro.props;
+
+const subscribedPreview = [
+  { name: 'Lotto Activo', schedule: 'Cada hora · Alertas ON', active: true },
+  { name: 'La Granjita', schedule: 'Cada hora · Alertas ON', active: true },
+  { name: 'Guácharo Activo', schedule: 'Cada hora · Alertas ON', active: true },
+] as const;
+---
+
+<section
+  id="taquilla"
+  aria-labelledby="taquilla-heading"
+  class="taquilla-section relative scroll-mt-24 overflow-x-clip bg-[var(--bg-canvas,#06140e)] py-16 sm:py-24"
+>
+  <!-- Ambient emerald & gold felt glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_78%_35%,rgba(246,196,83,0.11),transparent_70%),radial-gradient(ellipse_55%_45%_at_18%_80%,rgba(214,25,43,0.09),transparent_72%)]"
+  />
+
+  <div class="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left column: Value proposition, benefits & CTA -->
+      <div class="lg:col-span-7">
+        <div class="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--bg-surface,#08241a)] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--accent-gold-hi,#ffd83d)]">
+          <!-- BellRing SVG -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-3.5 w-3.5 shrink-0"
+            aria-hidden="true"
+          >
+            <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+            <path d="M22 8c0-2.3-.8-4.3-2-6" />
+            <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+            <path d="M4 2C2.8 3.7 2 5.7 2 8" />
+          </svg>
+          <span>TAQUILLA INTELIGENTE · PARLEY ANIMALITOS</span>
+        </div>
+
+        <h2
+          id="taquilla-heading"
+          class="text-balance font-black italic uppercase leading-[1.03] tracking-[-0.02em] text-[var(--text-primary,#f8fafc)] text-[clamp(1.9rem,4.3vw,3.15rem)]"
+        >
+          SUSCRÍBETE Y RECIBE CADA ANIMALITO AL INSTANTE
+        </h2>
+
+        <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-lg">
+          Nuestra Taquilla de Animalitos está diseñada para jugadores reales:
+          activa notificaciones en tus sorteos favoritos, juega directo con tu
+          saldo de bono y entérate al segundo cuando salga tu animalito.
+        </p>
+
+        <!-- Benefits list -->
+        <ul class="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2" role="list">
+          <!-- Star Benefit: Real-time subscriptions & notifications -->
+          <li class="sm:col-span-2 rounded-2xl border border-[var(--accent-gold,#f6c453)]/45 bg-[linear-gradient(135deg,rgba(14,53,38,0.96),rgba(8,36,26,0.96))] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.32)] sm:p-5">
+            <div class="flex items-start gap-3.5">
+              <div
+                aria-hidden="true"
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/50 bg-[var(--accent-crimson,#d6192b)] text-white shadow-[0_4px_12px_rgba(214,25,43,0.35)]"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-5 w-5 shrink-0"
+                >
+                  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                  <path d="M22 8c0-2.3-.8-4.3-2-6" />
+                  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+                  <path d="M4 2C2.8 3.7 2 5.7 2 8" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="mb-1 flex flex-wrap items-center gap-2">
+                  <h3 class="text-base font-extrabold text-[var(--text-primary,#f8fafc)] sm:text-lg">
+                    Suscripción a sorteos y alertas en tiempo real
+                  </h3>
+                  <span class="rounded-full bg-[var(--accent-gold-hi,#ffd83d)] px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-[var(--bg-canvas,#06140e)]">
+                    Función Estrella
+                  </span>
+                </div>
+                <p class="text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-base">
+                  Elige cualquier sorteo de la taquilla y recibe notificaciones
+                  en vivo cada vez que se anuncia el animalito ganador, sin
+                  tener que recargar la página.
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <!-- Benefit 2: Direct bonus betting -->
+          <li class="rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] p-4">
+            <div class="flex items-start gap-3">
+              <div
+                aria-hidden="true"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--bg-canvas,#06140e)] text-[var(--accent-gold-hi,#ffd83d)]"
+              >
+                <!-- Ticket SVG -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-5 w-5 shrink-0"
+                >
+                  <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                  <path d="M13 5v2" />
+                  <path d="M13 17v2" />
+                  <path d="M13 11v2" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-[var(--text-primary,#f8fafc)]">
+                  Apuesta directa con saldo de bonos
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)]">
+                  Usa tu saldo promocional en los 30 sorteos sin cambiar de
+                  taquilla ni trámites adicionales.
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <!-- Benefit 3: Instant results -->
+          <li class="rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] p-4">
+            <div class="flex items-start gap-3">
+              <div
+                aria-hidden="true"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--bg-canvas,#06140e)] text-[var(--accent-gold-hi,#ffd83d)]"
+              >
+                <!-- Sparkles SVG -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-5 w-5 shrink-0"
+                >
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                  <path d="M20 3v4" />
+                  <path d="M22 5h-4" />
+                  <path d="M4 17v2" />
+                  <path d="M5 18H3" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-[var(--text-primary,#f8fafc)]">
+                  Resultados al instante
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)]">
+                  Visualiza cada ganador verificado apenas cierra el sorteo con
+                  historial actualizado.
+                </p>
+              </div>
+            </div>
+          </li>
+
+          <!-- Benefit 4: Smooth mobile & desktop UX -->
+          <li class="sm:col-span-2 rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] p-4">
+            <div class="flex items-start gap-3">
+              <div
+                aria-hidden="true"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--bg-canvas,#06140e)] text-[var(--accent-gold-hi,#ffd83d)]"
+              >
+                <!-- Smartphone SVG -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-5 w-5 shrink-0"
+                >
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                  <path d="M12 18h.01" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-extrabold text-[var(--text-primary,#f8fafc)]">
+                  Experiencia fluida en móvil y PC
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)]">
+                  Interfaz rápida pensada para elegir tus animalitos, confirmar
+                  tu ticket y seguir tus sorteos desde el teléfono o el
+                  computador sin trabas.
+                </p>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Primary CTA -->
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href={taquillaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-utm="true"
+            class="taquilla-cta inline-flex min-h-[48px] w-full touch-manipulation items-center justify-center gap-2.5 rounded-xl bg-[var(--accent-crimson,#d6192b)] px-6 py-3.5 text-base font-black uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(214,25,43,0.38)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring,#ffd83d)] sm:w-auto"
+          >
+            <span>Entrar a la Taquilla de Animalitos</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-5 w-5 shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right column: Visual stage with Eagle + Simulated Live Push Notification -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl border border-[var(--border-subtle,rgba(246,196,83,0.18))] bg-[linear-gradient(180deg,var(--bg-surface,#08241a)_0%,var(--bg-elevated,#0e3526)_100%)] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-6">
+          <!-- Subtle top highlight bar -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,216,61,0.55),transparent)]"
+          />
+
+          <!-- Eagle illustration with soft radial mask -->
+          <div class="relative mx-auto -mt-2 mb-3 flex justify-center">
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-8 top-4 bottom-4 rounded-full bg-[radial-gradient(circle,rgba(246,196,83,0.24)_0%,transparent_72%)]"
+            />
+            <img
+              src="/assets/animalitos/aguila-notificaciones.webp"
+              alt="Águila de Parley anunciando notificaciones de animalitos en vivo"
+              width="768"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              class="aguila-mask relative h-52 w-52 object-contain sm:h-64 sm:w-64"
+            />
+          </div>
+
+          <!-- Simulated Live Push Notification Card -->
+          <div
+            class="relative -mt-6 rounded-2xl border border-[var(--accent-gold,#f6c453)]/55 bg-[var(--bg-canvas,#06140e)]/95 p-4 shadow-[0_14px_34px_rgba(0,0,0,0.55)]"
+            aria-label="Ejemplo de notificación push en vivo de Parley: Lotto Activo 4:00 PM, Salió el 33 Pescado, suscripción activa"
+          >
+            <div class="flex items-start gap-3">
+              <!-- Parley Isotipo -->
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--accent-gold,#f6c453)]/40 bg-[var(--bg-surface,#08241a)] p-1.5">
+                <img
+                  src="/assets/brand/parley-iso.png"
+                  alt="Isotipo Parley"
+                  width="40"
+                  height="40"
+                  decoding="async"
+                  class="h-8 w-8 object-contain"
+                />
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-gold-hi,#ffd83d)]">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                      <path d="M22 8c0-2.3-.8-4.3-2-6" />
+                      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+                      <path d="M4 2C2.8 3.7 2 5.7 2 8" />
+                    </svg>
+                    <span class="tabular-nums">Lotto Activo · 4:00 PM</span>
+                  </div>
+                  <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4ade80]">
+                    <span
+                      aria-hidden="true"
+                      class="live-dot h-2 w-2 rounded-full bg-[#22c55e]"
+                    />
+                    Ahora
+                  </span>
+                </div>
+
+                <p class="mt-1 text-base font-black text-[var(--text-primary,#f8fafc)] tabular-nums">
+                  ¡Salió el <span class="text-[var(--accent-gold-hi,#ffd83d)]">33 Pescado</span>!
+                </p>
+
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1 rounded-full border border-[#22c55e]/35 bg-[#22c55e]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#86efac]">
+                    Suscripción activa
+                  </span>
+                  <span class="text-xs font-medium text-[var(--text-muted,#b8d1c5)]">
+                    Alerta en tiempo real · Parley
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Illustrative Subscription Toggle Panel -->
+          <div
+            aria-hidden="true"
+            class="mt-4 rounded-2xl border border-white/10 bg-[var(--bg-canvas,#06140e)]/65 p-3.5"
+          >
+            <div class="mb-2.5 flex items-center justify-between gap-2 px-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted,#b8d1c5)]">
+                Tus sorteos suscritos
+              </span>
+              <span class="text-[11px] font-bold text-[var(--accent-gold,#f6c453)]">
+                Notificaciones ON
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              {subscribedPreview.map((item) => (
+                <div class="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-[var(--bg-surface,#08241a)]/90 px-3 py-2">
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-bold text-[var(--text-primary,#f8fafc)]">
+                      {item.name}
+                    </p>
+                    <p class="truncate text-xs text-[var(--text-muted,#b8d1c5)]">
+                      {item.schedule}
+                    </p>
+                  </div>
+
+                  <!-- Decorative switch pill -->
+                  <div class="flex h-6 w-11 shrink-0 items-center justify-end rounded-full border border-[#22c55e]/50 bg-[#16a34a] p-0.5 shadow-inner">
+                    <span class="h-4 w-4 rounded-full bg-white shadow-sm" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .aguila-mask {
+    mask-image: radial-gradient(
+      circle at 50% 48%,
+      #000 50%,
+      rgba(0, 0, 0, 0.85) 60%,
+      transparent 75%
+    );
+    -webkit-mask-image: radial-gradient(
+      circle at 50% 48%,
+      #000 50%,
+      rgba(0, 0, 0, 0.85) 60%,
+      transparent 75%
+    );
+  }
+
+  .taquilla-cta {
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+      background-color 150ms ease;
+  }
+
+  .taquilla-cta:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .taquilla-cta:hover {
+      background-color: var(--accent-crimson-hi, #e3172c);
+      transform: translateY(-1px);
+    }
+
+    .taquilla-cta:active {
+      transform: scale(0.96);
+    }
+  }
+
+  .live-dot {
+    animation: parley-live-pulse 2s ease-out infinite;
+  }
+
+  @keyframes parley-live-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.85);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .taquilla-cta {
+      transition: none;
+    }
+
+    .live-dot {
+      animation: none;
+    }
+  }
+</style>

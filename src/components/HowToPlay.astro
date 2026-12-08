@@ -1,0 +1,325 @@
+---
+import { TAQUILLA_URL } from '../config/site';
+
+interface Props {
+  taquillaUrl?: string;
+  totalSorteos?: number;
+}
+
+const { taquillaUrl = TAQUILLA_URL, totalSorteos = 30 } = Astro.props;
+
+const STEPS = [
+  {
+    number: '01',
+    title: 'Activa tu bono semanal',
+    description:
+      'Aprovecha tu Bono 100% de Bienvenida, el 20% extra de Lunes de Abonos o los premios diarios de temporada directo en tu cuenta Parley.',
+    highlight: 'Bienvenida 100% · Lunes de Abonos',
+    icon: 'gift',
+  },
+  {
+    number: '02',
+    title: 'Elige tu sorteo de Animalitos',
+    description: `Entra a la taquilla de Parley y selecciona cualquiera de los ${totalSorteos} sorteos disponibles: Lotto Activo, La Granjita, Guácharo Activo, Selva Plus y más.`,
+    highlight: `${totalSorteos} sorteos activos`,
+    icon: 'grid',
+  },
+  {
+    number: '03',
+    title: 'Apuesta con tu saldo promocional',
+    description:
+      'Sella tu jugada usando tu saldo de bono y activa las notificaciones de tus sorteos favoritos para no perder ningún resultado.',
+    highlight: 'Saldo promocional + Alertas en vivo',
+    icon: 'bell',
+  },
+] as const;
+---
+
+<section
+  id="como-jugar"
+  aria-labelledby="como-jugar-heading"
+  class="howto-section relative overflow-x-clip py-16 sm:py-20 lg:py-24"
+>
+  <div class="mx-auto w-full max-w-[75rem] px-4 sm:px-6 lg:px-8">
+    {/* Header with subtle Lucky Deer decorative illustration */}
+    <div class="mb-10 grid grid-cols-1 items-center gap-6 lg:mb-12 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <div
+          class="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle,rgba(246,196,83,0.22))] bg-[var(--bg-elevated,#0e3526)] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--accent-gold-hi,#ffd83d)]"
+        >
+          <svg
+            class="h-4 w-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 2v4"></path>
+            <path d="m16.2 7.8 2.9-2.9"></path>
+            <path d="M18 12h4"></path>
+            <path d="m16.2 16.2 2.9 2.9"></path>
+            <path d="M12 18v4"></path>
+            <path d="m4.9 19.1 2.9-2.9"></path>
+            <path d="M2 12h4"></path>
+            <path d="m4.9 4.9 2.9 2.9"></path>
+          </svg>
+          <span>Guía Rápida · Parley Animalitos</span>
+        </div>
+
+        <h2
+          id="como-jugar-heading"
+          class="text-3xl font-black italic uppercase leading-[1.05] tracking-[-0.02em] text-[var(--text-primary,#f8fafc)] [text-wrap:balance] sm:text-4xl lg:text-[2.75rem]"
+        >
+          ¿CÓMO JUGAR CON TU BONO EN 3 PASOS?
+        </h2>
+
+        <p class="mt-3 max-w-[65ch] text-base leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-lg">
+          Sin pasos complicados ni cambios de taquilla. Activa tu promoción, elige tu sorteo y
+          juega en segundos desde el teléfono o la computadora.
+        </p>
+      </div>
+
+      {/* Subtle Lucky Deer decorative artwork */}
+      <div
+        aria-hidden="true"
+        class="pointer-events-none mx-auto flex w-40 justify-center sm:w-48 lg:col-span-4 lg:mx-0 lg:w-full lg:justify-end"
+      >
+        <div class="relative h-40 w-40 sm:h-48 sm:w-48 lg:h-56 lg:w-56">
+          <img
+            src="/assets/animalitos/venado-suerte.webp"
+            alt=""
+            width="768"
+            height="768"
+            loading="lazy"
+            decoding="async"
+            class="howto-deer-img h-full w-full object-contain select-none"
+          />
+        </div>
+      </div>
+    </div>
+
+    {/* 3 Connected Numbered Step Cards */}
+    <div class="relative">
+      {/* Dashed gold connector line on desktop */}
+      <div
+        aria-hidden="true"
+        class="howto-connector pointer-events-none hidden md:block"
+      ></div>
+
+      <ol class="relative z-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          STEPS.map((step) => (
+            <li class="howto-card flex flex-col rounded-[20px] border border-[var(--border-subtle,rgba(246,196,83,0.22))] bg-[var(--bg-elevated,#0e3526)] p-6 sm:p-7">
+              <div class="mb-5 flex items-center justify-between gap-4">
+                {/* Step Number Pill */}
+                <div class="howto-step-badge inline-flex h-12 min-w-[3.25rem] items-center justify-center rounded-2xl px-3.5 text-lg font-black italic tracking-tight text-[#06140e] [font-variant-numeric:tabular-nums]">
+                  {step.number}
+                </div>
+
+                {/* Step Icon */}
+                <div
+                  aria-hidden="true"
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle,rgba(246,196,83,0.25))] bg-[var(--bg-surface,#08241a)] text-[var(--accent-gold-hi,#ffd83d)]"
+                >
+                  {step.icon === 'gift' && (
+                    <svg
+                      class="h-5 w-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                      <path d="M12 8v13"></path>
+                      <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                      <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+                    </svg>
+                  )}
+                  {step.icon === 'grid' && (
+                    <svg
+                      class="h-5 w-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect width="7" height="7" x="3" y="3" rx="1.5"></rect>
+                      <rect width="7" height="7" x="14" y="3" rx="1.5"></rect>
+                      <rect width="7" height="7" x="14" y="14" rx="1.5"></rect>
+                      <rect width="7" height="7" x="3" y="14" rx="1.5"></rect>
+                    </svg>
+                  )}
+                  {step.icon === 'bell' && (
+                    <svg
+                      class="h-5 w-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+                      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+                    </svg>
+                  )}
+                </div>
+              </div>
+
+              <h3 class="text-xl font-extrabold leading-snug tracking-[-0.01em] text-[var(--text-primary,#f8fafc)]">
+                {step.title}
+              </h3>
+
+              <p class="mt-2.5 flex-1 text-base leading-relaxed text-[var(--text-muted,#b8d1c5)]">
+                {step.description}
+              </p>
+
+              <div class="mt-5 border-t border-[var(--border-subtle,rgba(246,196,83,0.16))] pt-4">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.08em] text-[var(--accent-gold,#f6c453)] [font-variant-numeric:tabular-nums]">
+                  <span
+                    aria-hidden="true"
+                    class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-gold-hi,#ffd83d)]"
+                  ></span>
+                  <span>{step.highlight}</span>
+                </span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    {/* Compact action bar below steps */}
+    <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href={taquillaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-utm="true"
+        class="howto-cta inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-crimson,#d6192b)] px-7 py-3 text-sm font-black uppercase tracking-wide text-[#ffffff] sm:w-auto sm:text-base"
+      >
+        <span>Ir a la Taquilla de Animalitos</span>
+        <svg
+          class="h-4 w-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 7h10v10"></path>
+          <path d="M7 17 17 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .howto-section {
+    scroll-margin-block-start: 6rem;
+    background:
+      radial-gradient(
+        ellipse 65% 50% at 15% 15%,
+        rgba(246, 196, 83, 0.06) 0%,
+        rgba(246, 196, 83, 0.015) 45%,
+        transparent 70%
+      ),
+      var(--bg-surface, #08241a);
+    border-top: 1px solid var(--border-subtle, rgba(246, 196, 83, 0.14));
+    border-bottom: 1px solid var(--border-subtle, rgba(246, 196, 83, 0.14));
+  }
+
+  .howto-deer-img {
+    -webkit-mask-image: radial-gradient(
+      circle at 50% 50%,
+      #000 46%,
+      rgba(0, 0, 0, 0.72) 60%,
+      transparent 75%
+    );
+    mask-image: radial-gradient(
+      circle at 50% 50%,
+      #000 46%,
+      rgba(0, 0, 0, 0.72) 60%,
+      transparent 75%
+    );
+  }
+
+  .howto-connector {
+    position: absolute;
+    top: 3.15rem;
+    left: 16%;
+    right: 16%;
+    height: 2px;
+    border-top: 2px dashed rgba(246, 196, 83, 0.45);
+    z-index: 0;
+  }
+
+  .howto-step-badge {
+    background: linear-gradient(
+      180deg,
+      var(--accent-gold-hi, #ffd83d) 0%,
+      var(--accent-gold, #f6c453) 100%
+    );
+    box-shadow: 0 6px 16px -6px rgba(246, 196, 83, 0.55);
+  }
+
+  .howto-card {
+    box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.65);
+    transition:
+      transform 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+      border-color 180ms ease;
+  }
+
+  .howto-cta {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    border: 1px solid rgba(246, 196, 83, 0.35);
+    transition:
+      transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .howto-cta:focus-visible {
+    outline: 2px solid var(--focus-ring, #ffd83d);
+    outline-offset: 2px;
+  }
+
+  .howto-cta:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .howto-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(246, 196, 83, 0.5);
+    }
+
+    .howto-cta:hover {
+      background-color: var(--accent-crimson-hi, #e3172c);
+      border-color: var(--accent-gold-hi, #ffd83d);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .howto-card,
+    .howto-cta {
+      transition: none;
+    }
+
+    .howto-card:hover,
+    .howto-cta:active {
+      transform: none;
+    }
+  }
+</style>
