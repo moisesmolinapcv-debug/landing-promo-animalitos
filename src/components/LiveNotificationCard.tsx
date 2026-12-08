@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BellRing, CheckCircle2, RefreshCw } from 'lucide-react';
-import { ANIMALITOS_API_URL } from '@/lib/animalitos-api';
+import type { Sorteo } from '@/data/sorteos-fallback';
 
 export interface LiveNotificationResult {
   drawId: number;
@@ -16,22 +16,14 @@ export interface LiveNotificationCardProps {
   initialResults: ReadonlyArray<LiveNotificationResult>;
 }
 
-interface RawTriplesResult {
-  draw_id?: number;
-  draw_name?: string;
-  draw_date?: string | null;
-  hour?: string | null;
-  number?: string | null;
-  image_complete?: string | null;
-  wildcard_translated?: string | null;
-  result_descripction?: string | null;
+interface SorteosApiResponse {
+  sorteos?: Sorteo[];
+  updatedAt?: string;
 }
 
-interface RawTriplesResponse {
-  results?: RawTriplesResult[];
-}
-
-const CLIENT_FETCH_TIMEOUT_MS = 3000;
+const LIVE_SORTEOS_ENDPOINT = '/api/sorteos';
+const CLIENT_FETCH_TIMEOUT_MS = 6000;
+const REFRESH_INTERVAL_MS = 60_000;
 const MAX_RESULTS = 5;
 
 const FALLBACK_RESULT: LiveNotificationResult = {
@@ -43,16 +35,6 @@ const FALLBACK_RESULT: LiveNotificationResult = {
   date: '',
   imageUrl: null,
 };
-
-function toTitleCase(value: string): string {
-  const cleaned = value.trim().replace(/\.$/, '').replace(/\s+/g, ' ');
-  if (!cleaned) return '';
-  return cleaned
-    .toLowerCase()
-    .split(' ')
-    .map((word) => (word.length > 0 ? word[0].toUpperCase() + word.slice(1) : ''))
-    .join(' ');
-}
 
 function toSortableTimestamp(drawDate?: string | null, hour?: string | null): string {
   if (!drawDate) return '';
@@ -75,47 +57,27 @@ function formatDrawHour(rawHour: string): string {
   return `${hours12}:${minutes} ${period}`;
 }
 
-function extractLatestResults(rows: RawTriplesResult[]): LiveNotificationResult[] {
-  const latestByDraw = new Map<number, RawTriplesResult>();
-
-  for (const row of rows) {
-    if (typeof row.draw_id !== 'number' || !row.draw_name) continue;
-    const hasNumber = typeof row.number === 'string' && row.number.trim().length > 0;
-    if (!hasNumber) continue;
-
-    const existing = latestByDraw.get(row.draw_id);
-    if (
-      !existing ||
-      toSortableTimestamp(row.draw_date, row.hour) >
-        toSortableTimestamp(existing.draw_date, existing.hour)
-    ) {
-      latestByDraw.set(row.draw_id, row);
-    }
-  }
-
-  return Array.from(latestByDraw.values())
+function extractLatestFromSorteos(sorteos: ReadonlyArray<Sorteo>): LiveNotificationResult[] {
+  return sorteos
+    .filter(
+      (sorteo): sorteo is Sorteo & { lastResult: NonNullable<Sorteo['lastResult']> } =>
+        sorteo.lastResult !== null && sorteo.lastResult.number.trim().length > 0,
+    )
     .sort((a, b) =>
-      toSortableTimestamp(b.draw_date, b.hour).localeCompare(
-        toSortableTimestamp(a.draw_date, a.hour),
+      toSortableTimestamp(b.lastResult.date, b.lastResult.hour).localeCompare(
+        toSortableTimestamp(a.lastResult.date, a.lastResult.hour),
       ),
     )
     .slice(0, MAX_RESULTS)
-    .map((row) => {
-      const cleanNumber = row.number!.trim();
-      const rawAnimal =
-        row.wildcard_translated?.trim() ||
-        row.result_descripction?.replace(cleanNumber, '').trim() ||
-        '';
-      return {
-        drawId: row.draw_id!,
-        drawName: toTitleCase(row.draw_name!),
-        number: cleanNumber,
-        animalName: toTitleCase(rawAnimal) || cleanNumber,
-        hour: row.hour?.trim() ?? '',
-        date: row.draw_date?.trim() ?? '',
-        imageUrl: row.image_complete?.trim() || null,
-      };
-    });
+    .map((sorteo) => ({
+      drawId: sorteo.drawId,
+      drawName: sorteo.name,
+      number: sorteo.lastResult.number,
+      animalName: sorteo.lastResult.animalName,
+      hour: sorteo.lastResult.hour,
+      date: sorteo.lastResult.date,
+      imageUrl: sorteo.lastResult.imageUrl,
+    }));
 }
 
 export default function LiveNotificationCard({
@@ -134,45 +96,58 @@ export default function LiveNotificationCard({
   const [toggledOff, setToggledOff] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(
-      () => controller.abort(),
-      CLIENT_FETCH_TIMEOUT_MS,
-    );
-
     let isMounted = true;
+    let activeController: AbortController | null = null;
 
     async function fetchLiveResults() {
+      if (document.visibilityState === 'hidden') return;
+
+      activeController?.abort();
+      const controller = new AbortController();
+      activeController = controller;
+      const timer = window.setTimeout(
+        () => controller.abort(),
+        CLIENT_FETCH_TIMEOUT_MS,
+      );
+
       try {
-        const response = await fetch(ANIMALITOS_API_URL, {
+        const response = await fetch(LIVE_SORTEOS_ENDPOINT, {
           signal: controller.signal,
           headers: { Accept: 'application/json' },
         });
         if (!response.ok) return;
 
-        const payload = (await response.json()) as RawTriplesResponse;
-        if (!Array.isArray(payload.results) || payload.results.length === 0) {
+        const payload = (await response.json()) as SorteosApiResponse;
+        if (!Array.isArray(payload.sorteos) || payload.sorteos.length === 0) {
           return;
         }
 
-        const freshResults = extractLatestResults(payload.results);
+        const freshResults = extractLatestFromSorteos(payload.sorteos);
         if (isMounted && freshResults.length > 0) {
           setResults(freshResults);
-          setActiveIndex(0);
+          setActiveIndex((prev) => (prev < freshResults.length ? prev : 0));
         }
       } catch {
-        // Fallback silently to SSR-provided initialResults on CORS, timeout or network errors
+        // Fallback silently to build-time initialResults on timeout or network errors
       } finally {
         window.clearTimeout(timer);
       }
     }
 
     fetchLiveResults();
+    const intervalId = window.setInterval(fetchLiveResults, REFRESH_INTERVAL_MS);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        fetchLiveResults();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       isMounted = false;
-      window.clearTimeout(timer);
-      controller.abort();
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      activeController?.abort();
     };
   }, []);
 

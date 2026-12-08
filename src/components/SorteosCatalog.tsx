@@ -79,6 +79,9 @@ function SorteoCard({
 
   // Catch images that already failed to load before client:visible hydration attached onError
   useEffect(() => {
+    setLogoFailed(false);
+    setAnimalImgFailed(false);
+
     const logoEl = logoImgRef.current;
     if (logoEl && logoEl.complete && logoEl.naturalWidth === 0) {
       setLogoFailed(true);
@@ -228,10 +231,20 @@ function SorteoCard({
   );
 }
 
+const LIVE_SORTEOS_ENDPOINT = '/api/sorteos';
+const LIVE_FETCH_TIMEOUT_MS = 6000;
+const LIVE_REFRESH_INTERVAL_MS = 60_000;
+
+interface SorteosApiResponse {
+  sorteos?: Sorteo[];
+  updatedAt?: string;
+}
+
 export default function SorteosCatalog({
   sorteos,
   taquillaUrl,
 }: SorteosCatalogProps) {
+  const [liveSorteos, setLiveSorteos] = useState<ReadonlyArray<Sorteo>>(sorteos);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<FilterCategory>('all');
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -242,29 +255,79 @@ export default function SorteosCatalog({
     setUtms(captureUtmsFromLocation());
   }, []);
 
+  useEffect(() => {
+    let isMounted = true;
+    let activeController: AbortController | null = null;
+
+    async function fetchLiveSorteos() {
+      if (document.visibilityState === 'hidden') return;
+
+      activeController?.abort();
+      const controller = new AbortController();
+      activeController = controller;
+      const timer = window.setTimeout(
+        () => controller.abort(),
+        LIVE_FETCH_TIMEOUT_MS,
+      );
+
+      try {
+        const response = await fetch(LIVE_SORTEOS_ENDPOINT, {
+          signal: controller.signal,
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) return;
+
+        const payload = (await response.json()) as SorteosApiResponse;
+        if (isMounted && Array.isArray(payload.sorteos) && payload.sorteos.length > 0) {
+          setLiveSorteos(payload.sorteos);
+        }
+      } catch {
+        // Keep current results silently if offline or timed out
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+
+    fetchLiveSorteos();
+    const intervalId = window.setInterval(fetchLiveSorteos, LIVE_REFRESH_INTERVAL_MS);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        fetchLiveSorteos();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      activeController?.abort();
+    };
+  }, []);
+
   const categoryTabs = useMemo<CategoryTab[]>(() => {
     let clasicosCount = 0;
     let plusCount = 0;
     let tripletasCount = 0;
 
-    for (const item of sorteos) {
+    for (const item of liveSorteos) {
       if (item.category === 'clasicos') clasicosCount += 1;
       else if (item.category === 'plus') plusCount += 1;
       else if (item.category === 'tripletas') tripletasCount += 1;
     }
 
     return [
-      { id: 'all', label: 'Todos', count: sorteos.length },
+      { id: 'all', label: 'Todos', count: liveSorteos.length },
       { id: 'clasicos', label: 'Clásicos', count: clasicosCount },
       { id: 'plus', label: 'Internacionales y Plus', count: plusCount },
       { id: 'tripletas', label: 'Tripletas y Centenas', count: tripletasCount },
     ];
-  }, [sorteos]);
+  }, [liveSorteos]);
 
   const filteredSorteos = useMemo(() => {
     const normalizedQuery = normalizeText(searchQuery);
 
-    return sorteos.filter((sorteo) => {
+    return liveSorteos.filter((sorteo) => {
       if (activeCategory !== 'all' && sorteo.category !== activeCategory) {
         return false;
       }
@@ -275,7 +338,7 @@ export default function SorteosCatalog({
       );
       return searchable.includes(normalizedQuery);
     });
-  }, [sorteos, activeCategory, searchQuery]);
+  }, [liveSorteos, activeCategory, searchQuery]);
 
   const isDefaultView = searchQuery.trim() === '' && activeCategory === 'all';
   const shouldCollapseOnMobile =
@@ -317,7 +380,7 @@ export default function SorteosCatalog({
             <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-[var(--text-muted,#b8d1c5)]">
               Utiliza libremente tu balance de bonos disponible en los{' '}
               <strong className="font-bold text-[var(--text-primary,#f8fafc)] tabular-nums">
-                {sorteos.length} sorteos activos
+                {liveSorteos.length} sorteos activos
               </strong>{' '}
               de la taquilla de Parley. Consulta el último animalito ganador y
               entra directo a jugar.
@@ -433,7 +496,7 @@ export default function SorteosCatalog({
               </strong>{' '}
               de{' '}
               <strong className="font-bold text-[var(--text-primary,#f8fafc)]">
-                {sorteos.length}
+                {liveSorteos.length}
               </strong>{' '}
               sorteos disponibles para tu saldo de bonos
             </p>
