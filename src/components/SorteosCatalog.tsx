@@ -1,6 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Search,
   Sparkles,
@@ -58,9 +60,15 @@ interface SorteoCardProps {
   sorteo: Sorteo;
   taquillaUrl: string;
   utms: UtmParams;
+  hiddenOnMobile?: boolean;
 }
 
-function SorteoCard({ sorteo, taquillaUrl, utms }: SorteoCardProps) {
+function SorteoCard({
+  sorteo,
+  taquillaUrl,
+  utms,
+  hiddenOnMobile = false,
+}: SorteoCardProps) {
   const [logoFailed, setLogoFailed] = useState(false);
   const [animalImgFailed, setAnimalImgFailed] = useState(false);
   const logoImgRef = useRef<HTMLImageElement | null>(null);
@@ -95,9 +103,11 @@ function SorteoCard({ sorteo, taquillaUrl, utms }: SorteoCardProps) {
 
   return (
     <article
-      className="group relative flex flex-col justify-between rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent-gold,#f6c453)]/70 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_14px_32px_rgba(0,0,0,0.42)]"
+      className={`group relative ${
+        hiddenOnMobile ? 'hidden md:flex' : 'flex'
+      } flex-col justify-between rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent-gold,#f6c453)]/70 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_14px_32px_rgba(0,0,0,0.42)]`}
     >
-      {/* Top row: Logo + Aplica Bono badge */}
+      {/* Top row: Logo + USA TU BONO badge */}
       <div>
         <div className="mb-3.5 flex items-start justify-between gap-2">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[var(--bg-canvas,#06140e)]/75 p-1.5">
@@ -129,7 +139,7 @@ function SorteoCard({ sorteo, taquillaUrl, utms }: SorteoCardProps) {
             <span aria-hidden="true" className="text-[var(--accent-gold-hi,#ffd83d)]">
               ✦
             </span>
-            Aplica Bono
+            USA TU BONO
           </span>
         </div>
 
@@ -224,6 +234,7 @@ export default function SorteosCatalog({
 }: SorteosCatalogProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<FilterCategory>('all');
+  const [mobileExpanded, setMobileExpanded] = useState(false);
   const [utms, setUtms] = useState<UtmParams>({});
   const searchInputId = useId();
 
@@ -266,6 +277,10 @@ export default function SorteosCatalog({
     });
   }, [sorteos, activeCategory, searchQuery]);
 
+  const isDefaultView = searchQuery.trim() === '' && activeCategory === 'all';
+  const shouldCollapseOnMobile =
+    isDefaultView && !mobileExpanded && filteredSorteos.length > 6;
+
   const handleResetFilters = () => {
     setSearchQuery('');
     setActiveCategory('all');
@@ -296,16 +311,16 @@ export default function SorteosCatalog({
               id="sorteos-heading"
               className="text-balance font-black italic uppercase leading-[1.04] tracking-[-0.02em] text-[var(--text-primary,#f8fafc)] text-[clamp(1.85rem,4.2vw,3rem)]"
             >
-              TODOS LOS SORTEOS DONDE APLICA TU BONO
+              TODOS LOS SORTEOS PARA USAR TU SALDO DE BONOS
             </h2>
 
             <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-[var(--text-muted,#b8d1c5)]">
-              Explora los{' '}
+              Utiliza libremente tu balance de bonos disponible en los{' '}
               <strong className="font-bold text-[var(--text-primary,#f8fafc)] tabular-nums">
                 {sorteos.length} sorteos activos
               </strong>{' '}
-              elegibles para tu saldo promocional. Consulta el último animalito
-              ganador y entra directo a la taquilla de Parley.
+              de la taquilla de Parley. Consulta el último animalito ganador y
+              entra directo a jugar.
             </p>
           </div>
 
@@ -420,7 +435,7 @@ export default function SorteosCatalog({
               <strong className="font-bold text-[var(--text-primary,#f8fafc)]">
                 {sorteos.length}
               </strong>{' '}
-              sorteos disponibles con bono
+              sorteos disponibles para tu saldo de bonos
             </p>
             {(searchQuery.length > 0 || activeCategory !== 'all') && (
               <button
@@ -436,16 +451,48 @@ export default function SorteosCatalog({
 
         {/* Responsive mobile-first grid or friendly empty state */}
         {filteredSorteos.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredSorteos.map((sorteo) => (
-              <SorteoCard
-                key={`${sorteo.drawId}-${sorteo.slug}`}
-                sorteo={sorteo}
-                taquillaUrl={taquillaUrl}
-                utms={utms}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredSorteos.map((sorteo, index) => (
+                <SorteoCard
+                  key={`${sorteo.drawId}-${sorteo.slug}`}
+                  sorteo={sorteo}
+                  taquillaUrl={taquillaUrl}
+                  utms={utms}
+                  hiddenOnMobile={shouldCollapseOnMobile && index >= 6}
+                />
+              ))}
+            </div>
+
+            {isDefaultView && filteredSorteos.length > 6 ? (
+              <div className="mt-6 flex justify-center md:hidden">
+                {!mobileExpanded ? (
+                  <button
+                    type="button"
+                    aria-expanded={false}
+                    onClick={() => setMobileExpanded(true)}
+                    className="inline-flex min-h-[48px] w-full max-w-sm touch-manipulation items-center justify-center gap-2 rounded-xl border border-[var(--accent-gold,#f6c453)]/60 bg-[var(--bg-elevated,#0e3526)] px-5 py-3 text-sm font-extrabold uppercase tracking-wide text-[var(--accent-gold-hi,#ffd83d)] shadow-[0_6px_20px_rgba(0,0,0,0.32)] transition-[transform,background-color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring,#ffd83d)] active:scale-[0.96] motion-reduce:transition-none tabular-nums"
+                  >
+                    <span>
+                      Ver los {filteredSorteos.length} sorteos (+
+                      {filteredSorteos.length - 6})
+                    </span>
+                    <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    aria-expanded={true}
+                    onClick={() => setMobileExpanded(false)}
+                    className="inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-[var(--bg-canvas,#06140e)]/70 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--text-muted,#b8d1c5)] transition-[transform,color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring,#ffd83d)] active:scale-[0.96] motion-reduce:transition-none"
+                  >
+                    <span>Mostrar menos</span>
+                    <ChevronUp className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            ) : null}
+          </>
         ) : (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] px-6 py-12 text-center">
             <div

@@ -26,7 +26,7 @@ const sorteos = await getSorteos();
     <Hero sorteosCount={sorteos.length} promosCount={OFFICIAL_PROMOS.length} />
     <Ticker />
     <SorteosCatalog client:visible sorteos={sorteos} taquillaUrl={TAQUILLA_URL} />
-    <TaquillaSpotlight taquillaUrl={TAQUILLA_URL} />
+    <TaquillaSpotlight taquillaUrl={TAQUILLA_URL} sorteos={sorteos} />
     <PromosShowcase client:visible promos={OFFICIAL_PROMOS} promosUrl={PROMOS_URL} />
     <HowToPlay taquillaUrl={TAQUILLA_URL} totalSorteos={sorteos.length} />
     <TermsAccordion terms={BONUS_TERMS} promosUrl={PROMOS_URL} />

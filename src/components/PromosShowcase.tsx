@@ -91,13 +91,14 @@ export default function PromosShowcase({
               id="promociones-heading"
               className="text-3xl font-black italic uppercase leading-[1.05] tracking-[-0.02em] text-[var(--text-primary,#f8fafc)] [text-wrap:balance] sm:text-4xl lg:text-[2.75rem]"
             >
-              NUESTRAS PROMOCIONES ESTELARES
+              PROMOCIONES ESTELARES VIGENTES EN PARLEY
             </h2>
 
             <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-lg">
-              Potencia tu saldo promocional con las campañas vigentes de la semana: duplica tu
-              bienvenida, suma 20% extra los lunes o activa premios especiales para jugar en los
-              30 sorteos de Animalitos.
+              Descubre las promociones vigentes de Parley —bonos de bienvenida, recargas, aguinaldo
+              y cashbacks— donde puedes obtener saldo de bonos o premios. Recuerda que cualquier
+              balance de bonos disponible en tu cuenta lo puedes usar libremente en la taquilla de
+              Animalitos.
             </p>
           </div>
 

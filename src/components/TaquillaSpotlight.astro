@@ -1,16 +1,59 @@
 ---
 import { TAQUILLA_URL } from '@/config/site';
+import type { Sorteo } from '@/data/sorteos-fallback';
+import LiveNotificationCard, {
+  type LiveNotificationResult,
+} from '@/components/LiveNotificationCard';
 
 export interface Props {
   taquillaUrl?: string;
+  sorteos?: ReadonlyArray<Sorteo>;
 }
 
-const { taquillaUrl = TAQUILLA_URL } = Astro.props;
+const { taquillaUrl = TAQUILLA_URL, sorteos = [] } = Astro.props;
 
-const subscribedPreview = [
-  { name: 'Lotto Activo', schedule: 'Cada hora · Alertas ON', active: true },
-  { name: 'La Granjita', schedule: 'Cada hora · Alertas ON', active: true },
-  { name: 'Guácharo Activo', schedule: 'Cada hora · Alertas ON', active: true },
+function toSortableTimestamp(date: string, hour: string): string {
+  if (!date) return '';
+  const parts = date.split('-');
+  if (parts.length !== 3) return '';
+  const [dd, mm, yyyy] = parts;
+  return `${yyyy}-${mm}-${dd}T${hour || '00:00:00'}`;
+}
+
+const initialResults: LiveNotificationResult[] = sorteos
+  .filter(
+    (sorteo): sorteo is Sorteo & { lastResult: NonNullable<Sorteo['lastResult']> } =>
+      sorteo.lastResult !== null && sorteo.lastResult.number.trim().length > 0,
+  )
+  .sort((a, b) =>
+    toSortableTimestamp(b.lastResult.date, b.lastResult.hour).localeCompare(
+      toSortableTimestamp(a.lastResult.date, a.lastResult.hour),
+    ),
+  )
+  .slice(0, 5)
+  .map((sorteo) => ({
+    drawId: sorteo.drawId,
+    drawName: sorteo.name,
+    number: sorteo.lastResult.number,
+    animalName: sorteo.lastResult.animalName,
+    hour: sorteo.lastResult.hour,
+    date: sorteo.lastResult.date,
+    imageUrl: sorteo.lastResult.imageUrl,
+  }));
+
+const subscriptionSteps = [
+  {
+    step: '01',
+    text: 'Ingresa a m.parley.la/animalitos.php y elige cualquiera de los sorteos activos de la taquilla.',
+  },
+  {
+    step: '02',
+    text: 'Activa la suscripción en tus sorteos favoritos (Lotto Activo, La Granjita, Guácharo Activo y más).',
+  },
+  {
+    step: '03',
+    text: 'Recibe al instante la notificación con el animalito ganador apenas se anuncia, sin recargar la página.',
+  },
 ] as const;
 ---
 
@@ -27,7 +70,7 @@ const subscribedPreview = [
 
   <div class="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-      <!-- Left column: Value proposition, benefits & CTA -->
+      <!-- Left column: Focused star feature — Real-time subscriptions & notifications -->
       <div class="lg:col-span-7">
         <div class="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--bg-surface,#08241a)] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--accent-gold-hi,#ffd83d)]">
           <!-- BellRing SVG -->
@@ -47,7 +90,7 @@ const subscribedPreview = [
             <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
             <path d="M4 2C2.8 3.7 2 5.7 2 8" />
           </svg>
-          <span>TAQUILLA INTELIGENTE · PARLEY ANIMALITOS</span>
+          <span>TAQUILLA INTELIGENTE · FUNCIÓN ESTRELLA</span>
         </div>
 
         <h2
@@ -58,162 +101,70 @@ const subscribedPreview = [
         </h2>
 
         <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-lg">
-          Nuestra Taquilla de Animalitos está diseñada para jugadores reales:
-          activa notificaciones en tus sorteos favoritos, juega directo con tu
-          saldo de bono y entérate al segundo cuando salga tu animalito.
+          Olvídate de recargar la pantalla esperando resultados. Dentro de la
+          taquilla de Parley puedes suscribirte a cualquier sorteo y enterarte
+          al segundo cuando se anuncia cada animalito ganador.
         </p>
 
-        <!-- Benefits list -->
-        <ul class="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2" role="list">
-          <!-- Star Benefit: Real-time subscriptions & notifications -->
-          <li class="sm:col-span-2 rounded-2xl border border-[var(--accent-gold,#f6c453)]/45 bg-[linear-gradient(135deg,rgba(14,53,38,0.96),rgba(8,36,26,0.96))] p-4 shadow-[0_10px_28px_rgba(0,0,0,0.32)] sm:p-5">
-            <div class="flex items-start gap-3.5">
-              <div
-                aria-hidden="true"
-                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/50 bg-[var(--accent-crimson,#d6192b)] text-white shadow-[0_4px_12px_rgba(214,25,43,0.35)]"
+        <!-- Star Feature Spotlight Card -->
+        <div class="mt-7 rounded-2xl border border-[var(--accent-gold,#f6c453)]/45 bg-[linear-gradient(135deg,rgba(14,53,38,0.96),rgba(8,36,26,0.96))] p-5 shadow-[0_12px_32px_rgba(0,0,0,0.34)] sm:p-6">
+          <div class="flex items-start gap-3.5">
+            <div
+              aria-hidden="true"
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/50 bg-[var(--accent-crimson,#d6192b)] text-white shadow-[0_4px_14px_rgba(214,25,43,0.35)]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="h-5 w-5 shrink-0"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="h-5 w-5 shrink-0"
-                >
-                  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
-                  <path d="M22 8c0-2.3-.8-4.3-2-6" />
-                  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
-                  <path d="M4 2C2.8 3.7 2 5.7 2 8" />
-                </svg>
+                <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                <path d="M22 8c0-2.3-.8-4.3-2-6" />
+                <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+                <path d="M4 2C2.8 3.7 2 5.7 2 8" />
+              </svg>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-extrabold text-[var(--text-primary,#f8fafc)]">
+                  Notificaciones en tiempo real por sorteo
+                </h3>
+                <span class="rounded-full bg-[var(--accent-gold-hi,#ffd83d)] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[var(--bg-canvas,#06140e)]">
+                  Exclusivo Taquilla
+                </span>
               </div>
-              <div class="min-w-0 flex-1">
-                <div class="mb-1 flex flex-wrap items-center gap-2">
-                  <h3 class="text-base font-extrabold text-[var(--text-primary,#f8fafc)] sm:text-lg">
-                    Suscripción a sorteos y alertas en tiempo real
-                  </h3>
-                  <span class="rounded-full bg-[var(--accent-gold-hi,#ffd83d)] px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-[var(--bg-canvas,#06140e)]">
-                    Función Estrella
-                  </span>
-                </div>
+              <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-base">
+                Personaliza tus alertas en{' '}
+                <span class="font-semibold text-[var(--text-primary,#f8fafc)]">
+                  m.parley.la/animalitos.php
+                </span>{' '}
+                y recibe solo los sorteos que tú juegas:
+              </p>
+            </div>
+          </div>
+
+          <ol class="mt-5 space-y-3 border-t border-white/10 pt-4">
+            {subscriptionSteps.map((item) => (
+              <li class="flex items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-gold,#f6c453)]/40 bg-[var(--bg-canvas,#06140e)]/80 text-xs font-black text-[var(--accent-gold-hi,#ffd83d)] tabular-nums"
+                >
+                  {item.step}
+                </span>
                 <p class="text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)] sm:text-base">
-                  Elige cualquier sorteo de la taquilla y recibe notificaciones
-                  en vivo cada vez que se anuncia el animalito ganador, sin
-                  tener que recargar la página.
+                  {item.text}
                 </p>
-              </div>
-            </div>
-          </li>
-
-          <!-- Benefit 2: Direct bonus betting -->
-          <li class="rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] p-4">
-            <div class="flex items-start gap-3">
-              <div
-                aria-hidden="true"
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--bg-canvas,#06140e)] text-[var(--accent-gold-hi,#ffd83d)]"
-              >
-                <!-- Ticket SVG -->
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="h-5 w-5 shrink-0"
-                >
-                  <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-                  <path d="M13 5v2" />
-                  <path d="M13 17v2" />
-                  <path d="M13 11v2" />
-                </svg>
-              </div>
-              <div class="min-w-0">
-                <h3 class="text-base font-extrabold text-[var(--text-primary,#f8fafc)]">
-                  Apuesta directa con saldo de bonos
-                </h3>
-                <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)]">
-                  Usa tu saldo promocional en los 30 sorteos sin cambiar de
-                  taquilla ni trámites adicionales.
-                </p>
-              </div>
-            </div>
-          </li>
-
-          <!-- Benefit 3: Instant results -->
-          <li class="rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] p-4">
-            <div class="flex items-start gap-3">
-              <div
-                aria-hidden="true"
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--bg-canvas,#06140e)] text-[var(--accent-gold-hi,#ffd83d)]"
-              >
-                <!-- Sparkles SVG -->
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="h-5 w-5 shrink-0"
-                >
-                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-                  <path d="M20 3v4" />
-                  <path d="M22 5h-4" />
-                  <path d="M4 17v2" />
-                  <path d="M5 18H3" />
-                </svg>
-              </div>
-              <div class="min-w-0">
-                <h3 class="text-base font-extrabold text-[var(--text-primary,#f8fafc)]">
-                  Resultados al instante
-                </h3>
-                <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)]">
-                  Visualiza cada ganador verificado apenas cierra el sorteo con
-                  historial actualizado.
-                </p>
-              </div>
-            </div>
-          </li>
-
-          <!-- Benefit 4: Smooth mobile & desktop UX -->
-          <li class="sm:col-span-2 rounded-2xl border border-[#25634a] bg-[var(--bg-elevated,#0e3526)] p-4">
-            <div class="flex items-start gap-3">
-              <div
-                aria-hidden="true"
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--bg-canvas,#06140e)] text-[var(--accent-gold-hi,#ffd83d)]"
-              >
-                <!-- Smartphone SVG -->
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="h-5 w-5 shrink-0"
-                >
-                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-                  <path d="M12 18h.01" />
-                </svg>
-              </div>
-              <div class="min-w-0">
-                <h3 class="text-base font-extrabold text-[var(--text-primary,#f8fafc)]">
-                  Experiencia fluida en móvil y PC
-                </h3>
-                <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted,#b8d1c5)]">
-                  Interfaz rápida pensada para elegir tus animalitos, confirmar
-                  tu ticket y seguir tus sorteos desde el teléfono o el
-                  computador sin trabas.
-                </p>
-              </div>
-            </div>
-          </li>
-        </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <!-- Primary CTA -->
         <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -224,7 +175,7 @@ const subscribedPreview = [
             data-utm="true"
             class="taquilla-cta inline-flex min-h-[48px] w-full touch-manipulation items-center justify-center gap-2.5 rounded-xl bg-[var(--accent-crimson,#d6192b)] px-6 py-3.5 text-base font-black uppercase tracking-wide text-white shadow-[0_8px_24px_rgba(214,25,43,0.38)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring,#ffd83d)] sm:w-auto"
           >
-            <span>Entrar a la Taquilla de Animalitos</span>
+            <span>Activar alertas en la Taquilla</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -243,7 +194,7 @@ const subscribedPreview = [
         </div>
       </div>
 
-      <!-- Right column: Visual stage with Eagle + Simulated Live Push Notification -->
+      <!-- Right column: Visual stage with Eagle + Live Real-Result Notification Island -->
       <div class="lg:col-span-5">
         <div class="relative rounded-3xl border border-[var(--border-subtle,rgba(246,196,83,0.18))] bg-[linear-gradient(180deg,var(--bg-surface,#08241a)_0%,var(--bg-elevated,#0e3526)_100%)] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-6">
           <!-- Subtle top highlight bar -->
@@ -269,104 +220,8 @@ const subscribedPreview = [
             />
           </div>
 
-          <!-- Simulated Live Push Notification Card -->
-          <div
-            class="relative -mt-6 rounded-2xl border border-[var(--accent-gold,#f6c453)]/55 bg-[var(--bg-canvas,#06140e)]/95 p-4 shadow-[0_14px_34px_rgba(0,0,0,0.55)]"
-            aria-label="Ejemplo de notificación push en vivo de Parley: Lotto Activo 4:00 PM, Salió el 33 Pescado, suscripción activa"
-          >
-            <div class="flex items-start gap-3">
-              <!-- Parley Isotipo -->
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--accent-gold,#f6c453)]/40 bg-[var(--bg-surface,#08241a)] p-1.5">
-                <img
-                  src="/assets/brand/parley-iso.png"
-                  alt="Isotipo Parley"
-                  width="40"
-                  height="40"
-                  decoding="async"
-                  class="h-8 w-8 object-contain"
-                />
-              </div>
-
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-gold-hi,#ffd83d)]">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="h-3.5 w-3.5 shrink-0"
-                      aria-hidden="true"
-                    >
-                      <path d="M10.268 21a2 2 0 0 0 3.464 0" />
-                      <path d="M22 8c0-2.3-.8-4.3-2-6" />
-                      <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
-                      <path d="M4 2C2.8 3.7 2 5.7 2 8" />
-                    </svg>
-                    <span class="tabular-nums">Lotto Activo · 4:00 PM</span>
-                  </div>
-                  <span class="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4ade80]">
-                    <span
-                      aria-hidden="true"
-                      class="live-dot h-2 w-2 rounded-full bg-[#22c55e]"
-                    />
-                    Ahora
-                  </span>
-                </div>
-
-                <p class="mt-1 text-base font-black text-[var(--text-primary,#f8fafc)] tabular-nums">
-                  ¡Salió el <span class="text-[var(--accent-gold-hi,#ffd83d)]">33 Pescado</span>!
-                </p>
-
-                <div class="mt-2 flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1 rounded-full border border-[#22c55e]/35 bg-[#22c55e]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#86efac]">
-                    Suscripción activa
-                  </span>
-                  <span class="text-xs font-medium text-[var(--text-muted,#b8d1c5)]">
-                    Alerta en tiempo real · Parley
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Illustrative Subscription Toggle Panel -->
-          <div
-            aria-hidden="true"
-            class="mt-4 rounded-2xl border border-white/10 bg-[var(--bg-canvas,#06140e)]/65 p-3.5"
-          >
-            <div class="mb-2.5 flex items-center justify-between gap-2 px-1">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted,#b8d1c5)]">
-                Tus sorteos suscritos
-              </span>
-              <span class="text-[11px] font-bold text-[var(--accent-gold,#f6c453)]">
-                Notificaciones ON
-              </span>
-            </div>
-
-            <div class="space-y-2">
-              {subscribedPreview.map((item) => (
-                <div class="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-[var(--bg-surface,#08241a)]/90 px-3 py-2">
-                  <div class="min-w-0">
-                    <p class="truncate text-sm font-bold text-[var(--text-primary,#f8fafc)]">
-                      {item.name}
-                    </p>
-                    <p class="truncate text-xs text-[var(--text-muted,#b8d1c5)]">
-                      {item.schedule}
-                    </p>
-                  </div>
-
-                  <!-- Decorative switch pill -->
-                  <div class="flex h-6 w-11 shrink-0 items-center justify-end rounded-full border border-[#22c55e]/50 bg-[#16a34a] p-0.5 shadow-inner">
-                    <span class="h-4 w-4 rounded-full bg-white shadow-sm" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <!-- Real-Time Live Notification Card + Subscription Preview (React Island) -->
+          <LiveNotificationCard client:visible initialResults={initialResults} />
         </div>
       </div>
     </div>
@@ -411,7 +266,7 @@ const subscribedPreview = [
     }
   }
 
-  .live-dot {
+  :global(.live-dot) {
     animation: parley-live-pulse 2s ease-out infinite;
   }
 
@@ -432,7 +287,7 @@ const subscribedPreview = [
       transition: none;
     }
 
-    .live-dot {
+    :global(.live-dot) {
       animation: none;
     }
   }
