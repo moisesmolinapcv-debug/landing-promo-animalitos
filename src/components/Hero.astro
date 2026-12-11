@@ -1,6 +1,5 @@
 ---
 import { TAQUILLA_URL } from '../config/site';
-import AnimalitoDecor from './AnimalitoDecor.astro';
 
 export interface Props {
   sorteosCount?: number;
@@ -251,53 +250,20 @@ const kpis = [
               </div>
             </div>
 
-            <!-- Balanced 16:9 Stage wrapping official panoramic banner + 3D medallions -->
+            <!-- 16:9 Master Artwork -->
             <div
-              class="flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-[0.875rem] border border-[var(--border-strong)] bg-[radial-gradient(circle_at_50%_25%,rgba(20,73,53,0.9)_0%,var(--bg-surface)_58%,var(--bg-canvas)_100%)] p-2.5 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.88)] sm:p-3.5"
+              class="aspect-[16/9] overflow-hidden rounded-[0.875rem] border border-[var(--border-strong)] bg-[var(--bg-canvas)] shadow-[0_14px_32px_-14px_rgba(0,0,0,0.88)]"
             >
-              <div class="overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-                <img
-                  src="/assets/brand/banner-oficial-animalitos.webp"
-                  alt="Banner oficial de Animalitos en Parley: usa tu saldo de bonos en los 30 sorteos"
-                  width="1024"
-                  height="243"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="sync"
-                  class="block h-auto w-full object-cover"
-                />
-              </div>
-
-              <div
-                class="mt-2 grid grid-cols-[auto_1fr_auto] items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/80 px-2.5 py-2 sm:gap-3.5 sm:px-3.5"
-              >
-                <AnimalitoDecor
-                  src="/assets/animalitos/tigre-navidad.webp"
-                  alt="Tigre navideño de Parley"
-                  variant="medallion"
-                  size="sm"
-                  eager={true}
-                  decorative={true}
-                />
-
-                <div class="min-w-0 text-center">
-                  <p class="font-display text-xs leading-tight text-[var(--accent-gold-hi)] sm:text-sm">
-                    100% DE TU BALANCE DE BONOS HABILITADO
-                  </p>
-                  <p class="mt-0.5 text-[11px] font-medium text-[var(--text-muted)] sm:text-xs">
-                    {sorteosCount} sorteos: Lotto Activo, La Granjita, Guácharo y más
-                  </p>
-                </div>
-
-                <AnimalitoDecor
-                  src="/assets/animalitos/venado-suerte.webp"
-                  alt="Venado de la suerte de Parley"
-                  variant="medallion"
-                  size="sm"
-                  eager={true}
-                  decorative={true}
-                />
-              </div>
+              <img
+                src="/assets/brand/banner-saldo-bonos-16x9.webp"
+                alt="Juega y gana con tu saldo de bonos en la taquilla de Animalitos de Parley"
+                width="1280"
+                height="720"
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
+                class="block h-full w-full object-cover"
+              />
             </div>
 
             <div class="mt-3.5">
@@ -311,13 +277,13 @@ const kpis = [
             </div>
           </div>
 
-          <div class="mt-4 flex flex-wrap items-center gap-2.5 pt-1">
+          <div class="mt-4 flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center">
             <a
               href={TAQUILLA_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-utm="true"
-              class="btn-gold !min-h-[44px] flex-1 !px-4 !py-2.5 text-sm"
+              class="btn-gold !min-h-[44px] w-full whitespace-nowrap !px-4 !py-2.5 text-sm sm:flex-1"
             >
               <span>Jugar con Bono</span>
               <svg
@@ -338,7 +304,7 @@ const kpis = [
             </a>
             <a
               href="#terminos"
-              class="btn-ghost !min-h-[44px] !px-4 !py-2.5 text-sm"
+              class="btn-ghost !min-h-[44px] w-full whitespace-nowrap !px-4 !py-2.5 text-sm sm:w-auto"
             >
               <span>Condiciones</span>
             </a>
@@ -423,13 +389,13 @@ const kpis = [
             </div>
           </div>
 
-          <div class="mt-4 flex flex-wrap items-center gap-2.5 pt-1">
+          <div class="mt-4 flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center">
             <a
               href={TAQUILLA_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-utm="true"
-              class="btn-gold !min-h-[44px] flex-1 !px-4 !py-2.5 text-sm"
+              class="btn-gold !min-h-[44px] w-full whitespace-nowrap !px-4 !py-2.5 text-sm sm:flex-1"
             >
               <span>Participar en Taquilla</span>
               <svg
@@ -449,30 +415,32 @@ const kpis = [
               </svg>
             </a>
 
-            <button
-              type="button"
-              data-open-promo-video
-              class="btn-ghost !min-h-[44px] !px-3.5 !py-2.5 text-sm"
-            >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-                class="shrink-0 text-[var(--accent-gold-hi)]"
+            <div class="grid grid-cols-2 gap-2.5 sm:flex sm:items-center">
+              <button
+                type="button"
+                data-open-promo-video
+                class="btn-ghost !min-h-[44px] w-full whitespace-nowrap !px-3.5 !py-2.5 text-sm sm:w-auto"
               >
-                <path d="M8 5.14v14l11-7-11-7z"></path>
-              </svg>
-              <span>Video</span>
-            </button>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  class="shrink-0 text-[var(--accent-gold-hi)]"
+                >
+                  <path d="M8 5.14v14l11-7-11-7z"></path>
+                </svg>
+                <span>Video</span>
+              </button>
 
-            <a
-              href="#terminos-navidad"
-              class="btn-ghost !min-h-[44px] !px-3.5 !py-2.5 text-sm"
-            >
-              <span>Reglas</span>
-            </a>
+              <a
+                href="#terminos-navidad"
+                class="btn-ghost !min-h-[44px] w-full whitespace-nowrap !px-3.5 !py-2.5 text-sm sm:w-auto"
+              >
+                <span>Reglas</span>
+              </a>
+            </div>
           </div>
         </div>
       </article>
