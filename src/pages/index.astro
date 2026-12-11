@@ -10,6 +10,7 @@ import HowToPlay from '@/components/HowToPlay.astro';
 import TermsAccordion from '@/components/TermsAccordion.astro';
 import FinalCtaBand from '@/components/FinalCtaBand.astro';
 import Footer from '@/components/Footer.astro';
+import VideoPromoModal from '@/components/VideoPromoModal';
 
 import { PROMOS_URL, SITE_META, TAQUILLA_URL, THEME_MODE } from '@/config/site';
 import { getSorteos } from '@/lib/animalitos-api';
@@ -34,4 +35,5 @@ const sorteos = await getSorteos();
   </main>
 
   <Footer />
+  <VideoPromoModal client:idle taquillaUrl={TAQUILLA_URL} />
 </BaseLayout>

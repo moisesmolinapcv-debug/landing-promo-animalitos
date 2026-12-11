@@ -180,8 +180,12 @@ export default function PromosShowcase({
                 key={promo.id}
                 className="promos-card group flex flex-col overflow-hidden rounded-[20px] border border-[var(--border-subtle,rgba(246,196,83,0.2))] bg-[var(--bg-elevated,#0e3526)]"
               >
-                {/* Exact 5:2 (1000x400) Official Promo Banner — 0% horizontal crop on PC & Mobile */}
-                <div className="relative aspect-[5/2] w-full overflow-hidden border-b border-[var(--border-subtle,rgba(246,196,83,0.16))] bg-[var(--bg-surface,#08241a)]">
+                {/* Official Promo Banner — 16:9 for La Gran Navidad, 5:2 for other official banners */}
+                <div
+                  className={`relative w-full overflow-hidden border-b border-[var(--border-subtle,rgba(246,196,83,0.16))] bg-[var(--bg-surface,#08241a)] ${
+                    promo.id === 'la-gran-navidad-de-animalitos' ? 'aspect-[16/9]' : 'aspect-[5/2]'
+                  }`}
+                >
                   {hasImageError ? (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_50%_30%,#144935_0%,#08241a_70%,#06140e_100%)] p-6 text-center">
                       <Sparkles
@@ -196,8 +200,8 @@ export default function PromosShowcase({
                     <img
                       src={promo.imageUrl}
                       alt={promo.title}
-                      width={1000}
-                      height={400}
+                      width={promo.id === 'la-gran-navidad-de-animalitos' ? 1280 : 1000}
+                      height={promo.id === 'la-gran-navidad-de-animalitos' ? 720 : 400}
                       loading="lazy"
                       decoding="async"
                       onError={() => handleImageError(promo.id)}
@@ -247,7 +251,7 @@ export default function PromosShowcase({
                       data-utm="true"
                       className="promos-cta-btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--accent-gold,#f6c453)]/35 bg-[var(--accent-crimson,#d6192b)] px-4 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#ffffff] sm:text-[0.95rem]"
                     >
-                      <span>Reclamar / Ver Promo</span>
+                      <span>{promo.ctaLabel || 'Reclamar / Ver Promo'}</span>
                       <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </a>
                   </div>

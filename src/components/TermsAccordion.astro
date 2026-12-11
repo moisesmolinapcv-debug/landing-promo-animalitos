@@ -1,13 +1,23 @@
 ---
-import { BONUS_TERMS, type TermItem } from '../data/terms';
+import {
+  BONUS_TERMS,
+  NAVIDAD_ANIMALITOS_TERMS,
+  NAVIDAD_ANIMALITOS_TERMS_URL,
+  type TermItem,
+} from '../data/terms';
 import { PROMOS_URL } from '../config/site';
 
 interface Props {
   terms?: ReadonlyArray<TermItem>;
+  navidadTerms?: ReadonlyArray<TermItem>;
   promosUrl?: string;
 }
 
-const { terms = BONUS_TERMS, promosUrl = PROMOS_URL } = Astro.props;
+const {
+  terms = BONUS_TERMS,
+  navidadTerms = NAVIDAD_ANIMALITOS_TERMS,
+  promosUrl = PROMOS_URL,
+} = Astro.props;
 ---
 
 <section
@@ -103,6 +113,101 @@ const { terms = BONUS_TERMS, promosUrl = PROMOS_URL } = Astro.props;
           );
         })
       }
+    </div>
+
+    {/* Dedicated Subsection: La Gran Navidad de Animalitos */}
+    <div id="terminos-navidad" class="mt-14 scroll-mt-28">
+      <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-3xl">
+          <div
+            class="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[var(--accent-gold-hi,#ffd83d)]/45 bg-[var(--bg-elevated,#0e3526)] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--accent-gold-hi,#ffd83d)]"
+          >
+            <span>La Gran Navidad de Animalitos · 14–31 Dic 2026</span>
+          </div>
+          <h3
+            class="text-2xl font-black italic uppercase leading-[1.08] tracking-[-0.02em] text-[var(--text-primary,#f8fafc)] sm:text-3xl"
+          >
+            REGLAS DE LA GRAN NAVIDAD DE ANIMALITOS
+          </h3>
+        </div>
+
+        <a
+          href={NAVIDAD_ANIMALITOS_TERMS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-utm="true"
+          class="terms-link inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--accent-gold,#f6c453)]/45 bg-[var(--bg-elevated,#0e3526)] px-4 py-2 text-sm font-bold text-[var(--accent-gold-hi,#ffd83d)]"
+        >
+          <span>Ver T&amp;C oficiales completos</span>
+          <svg
+            class="h-4 w-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 7h10v10"></path>
+            <path d="M7 17 17 7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="space-y-3">
+        {
+          navidadTerms.map((term, index) => {
+            const isOdd = index % 2 === 0;
+            return (
+              <details
+                id={`termino-${term.id}`}
+                open={index === 0}
+                class="terms-item group rounded-[18px] border border-[var(--border-subtle,rgba(246,196,83,0.2))] bg-[var(--bg-elevated,#0e3526)]"
+              >
+                <summary class="terms-summary flex min-h-[60px] cursor-pointer items-center justify-between gap-4 px-4 py-4 sm:px-6">
+                  <span class="flex min-w-0 items-center gap-3.5 sm:gap-4">
+                    <span
+                      class:list={[
+                        'terms-badge inline-flex h-9 min-w-[2.5rem] shrink-0 items-center justify-center rounded-xl px-2.5 text-sm font-black [font-variant-numeric:tabular-nums]',
+                        isOdd ? 'terms-badge--red' : 'terms-badge--green',
+                      ]}
+                    >
+                      {term.number}
+                    </span>
+                    <span class="text-base font-extrabold leading-snug text-[var(--text-primary,#f8fafc)] sm:text-lg">
+                      {term.title}
+                    </span>
+                  </span>
+
+                  <span
+                    aria-hidden="true"
+                    class="terms-chevron-wrap flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle,rgba(246,196,83,0.25))] bg-[var(--bg-surface,#08241a)] text-[var(--accent-gold-hi,#ffd83d)]"
+                  >
+                    <svg
+                      class="terms-chevron h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </span>
+                </summary>
+
+                <div class="terms-content border-t border-[var(--border-subtle,rgba(246,196,83,0.14))] px-4 pb-5 pt-4 sm:px-6 sm:pl-[4.75rem]">
+                  <p class="max-w-[65ch] text-base leading-[1.625] text-[var(--text-muted,#b8d1c5)]">
+                    {term.body}
+                  </p>
+                </div>
+              </details>
+            );
+          })
+        }
+      </div>
     </div>
 
     {/* Reference link to full terms */}

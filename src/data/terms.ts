@@ -67,3 +67,34 @@ export const BONUS_TERMS: ReadonlyArray<TermItem> = [
     body: 'La participación en sorteos de Animalitos y promociones de Parley está reservada exclusivamente para mayores de 18 años. Juega con moderación y establece límites responsables para tu entretenimiento.',
   },
 ];
+
+export const NAVIDAD_ANIMALITOS_TERMS_URL =
+  'https://parley.la/terminos-y-condiciones--la-gran-navidad-de-animalitos';
+
+export const NAVIDAD_ANIMALITOS_TERMS: ReadonlyArray<TermItem> = [
+  {
+    id: 'navidad-vigencia',
+    number: '01',
+    title: 'Vigencia: del 14 al 31 de diciembre de 2026 (excepto 25 de dic)',
+    body: 'La Gran Navidad de Animalitos aplica únicamente en jornadas operativas de Animalitos en Parley.com.ve entre el 14 y el 31 de diciembre de 2026. El 25 de diciembre no se realizarán sorteos promocionales por suspensión de la actividad.',
+  },
+  {
+    id: 'navidad-saldo-real',
+    number: '02',
+    title: 'Participación automática con Saldo Real (1 ticket = 1 participación)',
+    body: 'No requiere código promocional. Cada ticket válido de Animalitos jugado exclusivamente con saldo real genera 1 participación para el sorteo diario de esa jornada (no acumulable para días posteriores). Los tickets jugados total o parcialmente con saldo de bono no generan participaciones.',
+  },
+  {
+    id: 'navidad-premios-diarios',
+    number: '03',
+    title: '100 REF diarios repartidos en 10 ganadores de 10 REF cada uno',
+    body: 'En cada jornada operativa se seleccionan aleatoriamente 10 ganadores diferentes, acreditando 10 REF en saldo de bono a cada uno (máximo 1 premio diario por usuario; ganar un día no impide volver a participar en jornadas siguientes). Los ganadores se anuncian al día siguiente (el 31 de dic se anuncia el 1 de enero de 2027).',
+  },
+  {
+    id: 'navidad-rollover',
+    number: '04',
+    title: 'Condiciones del Saldo de Bono (Rollover x2) y verificación',
+    body: 'Los premios se acreditan en el Saldo de Bono (personal, intransferible y no retirable de inmediato) sujetos a un rollover x2 y a las condiciones generales del saldo promocional. Solo cuentas activas, mayores de edad (+18) y debidamente verificadas pueden recibir premios.',
+  },
+];
+

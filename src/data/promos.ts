@@ -24,6 +24,18 @@ export const PROMO_CATEGORIES: ReadonlyArray<{
 
 export const OFFICIAL_PROMOS: ReadonlyArray<PromoItem> = [
   {
+    id: 'la-gran-navidad-de-animalitos',
+    title: 'La Gran Navidad de Animalitos: 100 REF diarios',
+    description:
+      'Del 14 al 31 de diciembre de 2026 (excepto el 25), cada ticket válido de Animalitos jugado con saldo real genera 1 participación automática por 10 premios diarios de 10 REF en saldo de bono.',
+    url: 'https://m.parley.la/animalitos.php',
+    imageUrl: '/assets/brand/banner-gran-navidad-animalitos.webp',
+    category: 'bonos',
+    badge: '14–31 Dic · 100 REF/día',
+    featured: true,
+    ctaLabel: 'Jugar en Taquilla',
+  },
+  {
     id: 'aguinaldo-parley-2026',
     title: 'Aguinaldo Parley: más de 200 premios',
     description:
